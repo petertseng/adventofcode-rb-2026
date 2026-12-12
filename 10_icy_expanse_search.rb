@@ -110,5 +110,5 @@ puts regions.map { |region|
     dist_from_shelter.each_with_index.map { |dist, i|
       dist[(robots >> (i * bits_per_robot)) & robot_mask]
     }.max
-  }, ->robots { robots == shelters }, q: MonotonePriorityQueue)[0]
+  }, ->robots { robots == shelters }, q: MonotonePriorityQueue)[0][0]
 }.reduce(1, :*)

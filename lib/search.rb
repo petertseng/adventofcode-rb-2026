@@ -19,7 +19,7 @@ module Search
     path.freeze
   end
 
-  def astar(starts, neighbours, heuristic, goal, q: MonotonePriorityQueue, verbose: false, multipath: false)
+  def astar(starts, neighbours, heuristic, goal, q: MonotonePriorityQueue, num_goals: 1, verbose: false, multipath: false)
     g_score = Hash.new(1.0 / 0.0)
     starts.each { |start| g_score[start] = 0 }
 
@@ -27,12 +27,16 @@ module Search
     open = q.new
     starts.each { |start| open[start] = heuristic[start] }
     prev = {}
+    goals = []
 
     while (current = open.pop)
       next if closed[current] # safe if heuristic is monotone
       closed[current] = true
 
-      return [g_score[current], send(multipath ? :paths_of : :path_of, prev, current)] if goal[current]
+      if goal[current]
+        goals << [g_score[current], send(multipath ? :paths_of : :path_of, prev, current)].freeze
+        return goals.freeze if goals.size >= num_goals
+      end
 
       neighbours[current].each { |neighbour, cost|
         next if closed[neighbour]
@@ -53,10 +57,10 @@ module Search
       }
     end
 
-    nil
+    goals.freeze
   end
 
-  def astar_cost1(starts, neighbours, heuristic, goal, q: MonotonePriorityQueue, verbose: false, multipath: false)
+  def astar_cost1(starts, neighbours, heuristic, goal, q: MonotonePriorityQueue, num_goals: 1, verbose: false, multipath: false)
     g_score = Hash.new(1.0 / 0.0)
     starts.each { |start| g_score[start] = 0 }
 
@@ -64,12 +68,16 @@ module Search
     open = q.new
     starts.each { |start| open[start] = heuristic[start] }
     prev = {}
+    goals = []
 
     while (current = open.pop)
       next if closed[current] # safe if heuristic is monotone
       closed[current] = true
 
-      return [g_score[current], send(multipath ? :paths_of : :path_of, prev, current)] if goal[current]
+      if goal[current]
+        goals << [g_score[current], send(multipath ? :paths_of : :path_of, prev, current)].freeze
+        return goals.freeze if goals.size >= num_goals
+      end
 
       neighbours[current].each { |neighbour|
         cost = 1
@@ -91,7 +99,7 @@ module Search
       }
     end
 
-    nil
+    goals.freeze
   end
 
   def bfs(starts, num_goals: 1, neighbours:, goal:, verbose: false, multipath: false)

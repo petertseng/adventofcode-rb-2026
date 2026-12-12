@@ -73,7 +73,7 @@ bench_candidates << def normal(regs)
       ]
     }, ->robots {
       robots.map { dist_from_shelter[it] }.max
-    }, ->robots { robots == shelters })[0]
+    }, ->robots { robots == shelters })[0][0]
   }.reduce(1, :*)
 
   [a1, a2]
@@ -147,7 +147,7 @@ def cost1_withq(regs, q)
       ]
     }, ->robots {
       robots.map { dist_from_shelter[it] }.max
-    }, ->robots { robots == shelters }, q: q)[0]
+    }, ->robots { robots == shelters }, q: q)[0][0]
   }.reduce(1, :*)
 
   [a1, a2]
@@ -458,7 +458,7 @@ bench_candidates << def bitfield(regs)
       ]
     }, ->robots {
       bits(robots).map { dist_from_shelter[it] }.max
-    }, ->robots { robots == shelters })[0]
+    }, ->robots { robots == shelters })[0][0]
   }.reduce(1, :*)
 
   [a1, a2]
