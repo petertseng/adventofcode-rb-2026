@@ -19,12 +19,12 @@ module Search
     path.freeze
   end
 
-  def astar(starts, neighbours, heuristic, goal, verbose: false, multipath: false)
+  def astar(starts, neighbours, heuristic, goal, q: MonotonePriorityQueue, verbose: false, multipath: false)
     g_score = Hash.new(1.0 / 0.0)
     starts.each { |start| g_score[start] = 0 }
 
     closed = {}
-    open = MonotonePriorityQueue.new
+    open = q.new
     starts.each { |start| open[start] = heuristic[start] }
     prev = {}
 
